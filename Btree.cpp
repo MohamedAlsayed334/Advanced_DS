@@ -1,21 +1,27 @@
 #include <iostream>
 using namespace std;
 
-template <typename T, int order>
+template<typename Type, int Ord>
 struct Node
 {
-    T keys[order]; // Array of keys
-    int numKeys;   // Current number of keys
-    bool isLeaf;   // True if leaf node
+    bool is_leaf;
+    int num_keys;
+    Type key[Ord];
 };
 
-template <typename T, int order>
-struct LeafNode : public Node<T, order>
+template<typename Type, int Ord>
+struct IntervalNode : Node<Type, Ord>
+{
+    Node<Type, Ord>* child[Ord+1];
+};
+
+template<typename Type, int Ord>
+struct LeaveNode : Node<Type, Ord>
 {
 };
 
-template <typename T, int order>
-struct InternalNode : public Node<T, order>
+template<typename Type, int Ord>
+struct B_Tree
 {
-    Node<T, order> *children[order + 1]; // Array of child pointers
+    Node<Type, Ord>* root;
 };
