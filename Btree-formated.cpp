@@ -101,7 +101,7 @@ struct B_Tree
         }
     }
 
-    void insertNonFull(Node<Type, Ord> *node, Type key)
+    void insertRec(Node<Type, Ord> *node, Type key)
     {
         if (node->is_leaf)
         {
@@ -123,7 +123,7 @@ struct B_Tree
             i++;
         }
         InternalNode<Type, Ord> *in_node = static_cast<InternalNode<Type, Ord> *>(node);
-        insertNonFull(in_node->child[i], key);
+        insertRec(in_node->child[i], key);
         if (in_node->child[i]->num_keys == Ord)
             splitChild(node, i, in_node->child[i]);
     }
@@ -173,7 +173,7 @@ struct B_Tree
         }
         else
         {
-            insertNonFull(root, key);
+            insertRec(root, key);
             if (root->num_keys == Ord)
             {
                 InternalNode<Type, Ord> *parent_node = new InternalNode<Type, Ord>();
@@ -340,11 +340,7 @@ struct B_Tree
     void Delete(Type key)
     {
         if (root == nullptr) return;
-        if (root->is_leaf) deleteFromNode(root, key);
-        else
-        {
-            Delete(static_cast<InternalNode<Type, Ord> *>(root), key);
-        }
+        deleteFromNode(root, key);
         shrinkRoot();
     }
     void Delete(InternalNode<Type, Ord> *node, Type key)
