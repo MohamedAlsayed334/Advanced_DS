@@ -193,13 +193,7 @@ struct B_Tree
             curr = childAt(curr, curr->num_keys);
         return curr->key[curr->num_keys - 1];
     }
-    Type getSuccessor(Node<Type, Ord> *node, int index)
-    {
-        Node<Type, Ord> *curr = childAt(node, index + 1);
-        while (!curr->is_leaf)
-            curr = childAt(curr, 0);
-        return curr->key[0];
-    }
+
     void fixChild(InternalNode<Type, Ord> *node, int idx)
     {
         Node<Type, Ord> *child_node = node->child[idx];
