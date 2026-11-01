@@ -100,48 +100,7 @@ struct B_Tree
             inorder(in_node->child[node->num_keys]);
         }
     }
-    void DisplayDFS()
-    {
-        cout << "Depth-First Search Traversal:\n";
-        DFS(root);
-        cout << endl;
-    }
-    void DFS(Node<Type, Ord> *node, int depth = 0)
-    {
-        if (node == nullptr) return;
-        for (int i = 0; i < depth; i++) cout << "  ";
-        cout << "[";
-        for (int i = 0; i < node->num_keys; i++)
-        {
-            cout << node->key[i];
-            if (i < node->num_keys - 1) cout << ", ";
-        }
-        cout << "]\n";
-        if (!node->is_leaf)
-        {
-            InternalNode<Type, Ord> *in_node = static_cast<InternalNode<Type, Ord> *>(node);
-            for (int i = 0; i <= node->num_keys; i++)
-                DFS(in_node->child[i], depth + 1);
-        }
-    }
-    void PrintNode(Node<Type, Ord> *node, int depth = 0)
-    {
-        if (node == nullptr) return;
-        for (int i = 0; i < depth; i++) cout << "  ";
-        for (int i = 0; i < node->num_keys; i++)
-        {
-            cout << node->key[i];
-            if (i < node->num_keys - 1) cout << ",";
-        }
-        cout << "\n";
-        if (!node->is_leaf)
-        {
-            InternalNode<Type, Ord> *in_node = static_cast<InternalNode<Type, Ord> *>(node);
-            for (int i = 0; i <= node->num_keys; i++)
-                PrintNode(in_node->child[i], depth + 1);
-        }
-    }
-    void Print() { PrintNode(root); }
+
     void insertNonFull(Node<Type, Ord> *node, Type key)
     {
         if (node->is_leaf)
@@ -412,7 +371,6 @@ int main()
     t1.insert(4);
     t1.insert(3);
     t1.insert(2);
-    t1.DisplayDFS();
     t1.DisplayInorder();
     B_Tree<char, 5> t;
     t.insert('G');
@@ -434,7 +392,6 @@ int main()
     t.insert('N');
     t.insert('P');
     t.insert('Q');
-    t.DisplayDFS();
     t.DisplayInorder();
     B_Tree<int, 4> t2;
     for (int i = 0; i < 10; i++)
@@ -445,7 +402,6 @@ int main()
     t2.Delete(0);
     t2.Delete(9);
     cout << "\nAfter deleting 5, 0 and 9:\n";
-    t2.DisplayDFS();
     t2.DisplayInorder();
     return 0;
 }
