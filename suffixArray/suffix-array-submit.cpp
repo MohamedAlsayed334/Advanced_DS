@@ -1,7 +1,5 @@
 #include <iostream>
-#include <vector>
 #include <string>
-#include <algorithm>
 using namespace std;
 
 /*
@@ -48,11 +46,11 @@ bool cmpByTags(const Suffix &a, const Suffix &b)
     return a.r2 < b.r2;
 }
 
-void mergeById(vector<Suffix> &arr, int left, int mid, int right)
+void mergeById(Suffix *arr, int left, int mid, int right)
 {
     int n1 = mid - left + 1;
     int n2 = right - mid;
-    vector<Suffix> L(n1), R(n2);
+    Suffix *L = new Suffix[n1]; Suffix *R = new Suffix[n2];
     for (int i = 0; i < n1; ++i)
     {
         L[i] = arr[left + i];
@@ -83,9 +81,11 @@ void mergeById(vector<Suffix> &arr, int left, int mid, int right)
     {
         arr[k++] = R[j++];
     }
+    delete[] L;
+    delete[] R;
 }
 
-void mergeSortById(vector<Suffix> &arr, int left, int right)
+void mergeSortById(Suffix *arr, int left, int right)
 {
     if (left >= right) return;
     int mid = left + (right - left) / 2;
@@ -94,11 +94,11 @@ void mergeSortById(vector<Suffix> &arr, int left, int right)
     mergeById(arr, left, mid, right);
 }
 
-void mergeByTags(vector<Suffix> &arr, int left, int mid, int right)
+void mergeByTags(Suffix *arr, int left, int mid, int right)
 {
     int n1 = mid - left + 1;
     int n2 = right - mid;
-    vector<Suffix> L(n1), R(n2);
+    Suffix *L = new Suffix[n1]; Suffix *R = new Suffix[n2];
     for (int i = 0; i < n1; ++i)
     {
         L[i] = arr[left + i];
@@ -129,9 +129,11 @@ void mergeByTags(vector<Suffix> &arr, int left, int mid, int right)
     {
         arr[k++] = R[j++];
     }
+    delete[] L;
+    delete[] R;
 }
 
-void mergeSortByTags(vector<Suffix> &arr, int left, int right)
+void mergeSortByTags(Suffix *arr, int left, int right)
 {
     if (left >= right) return;
     int mid = left + (right - left) / 2;
@@ -140,10 +142,10 @@ void mergeSortByTags(vector<Suffix> &arr, int left, int right)
     mergeByTags(arr, left, mid, right);
 }
 
-void printInverse(const vector<Suffix> &arr, int n, const string &label)
+void printInverse(const Suffix *arr, int n, const string &label)
 {
     // Inverse suffix array (rank array): rank[id] = position/rank of suffix starting at id.
-    vector<int> inv(n, 0);
+    int *inv = new int[n]();
     for (int i = 0; i < n; ++i)
     {
         inv[arr[i].id] = arr[i].r1;
@@ -155,9 +157,10 @@ void printInverse(const vector<Suffix> &arr, int n, const string &label)
         if (i + 1 < n) cout << ' ';
     }
     cout << '\n';
+    delete[] inv;
 }
 
-void printSuffixArray(const vector<Suffix> &arr, int n)
+void printSuffixArray(const Suffix *arr, int n)
 {
     // arr is sorted by (r1, r2) so the order of ids is the suffix array.
     cout << "Suffix Array: ";
@@ -170,10 +173,10 @@ void printSuffixArray(const vector<Suffix> &arr, int n)
     cout << '\n';
 }
 
-vector<int> buildSuffixArray(const string &s)
+void buildSuffixArray(const string &s)
 {
     int n = (int)s.size();
-    vector<Suffix> arr(n);
+    Suffix *arr = new Suffix[n];
     // Initial step: set r1 based on the first character, r2 unknown.
     for (int i = 0; i < n; ++i)
     {
@@ -184,7 +187,7 @@ vector<int> buildSuffixArray(const string &s)
     // Sort by initial tag (first character) using merge sort, then set r1 by linear scan.
     mergeSortByTags(arr, 0, n - 1);
     // Linear scan to assign compressed ranks (r1).
-    vector<int> newR1(n, 0);
+    int *newR1 = new int[n]();
     newR1[0] = 0;
     for (int i = 1; i < n; ++i)
     {
@@ -225,7 +228,7 @@ vector<int> buildSuffixArray(const string &s)
         }
         // 2) One merge sort for tags (r1, r2) then set new r1, linear scan for set r1.
         mergeSortByTags(arr, 0, n - 1);
-        newR1.assign(n, 0);
+        for (int i = 0; i < n; ++i) newR1[i] = 0;
         newR1[0] = 0;
         for (int i = 1; i < n; ++i)
         {
@@ -252,25 +255,6 @@ vector<int> buildSuffixArray(const string &s)
         }
     }
     printSuffixArray(arr, n);
-    vector<int> sa(n);
-    for (int i = 0; i < n; ++i)
-    {
-        sa[i] = arr[i].id;
-    }
-    return sa;
-}
-
-int main()
-{
-    ios::sync_with_stdio(false);
-    cin.tie(NULL);
-
-    string s;
-    if (!(cin >> s))
-        return 0;
-
-    // Build suffix array and print intermediate steps.
-    buildSuffixArray(s);
-
-    return 0;
+    delete[] arr;
+    delete[] newR1;
 }
