@@ -29,7 +29,9 @@ struct InternalNode : Node<Type, Ord>
 };
 
 template <typename Type, int Ord>
-struct LeafNode : Node<Type, Ord>{};
+struct LeafNode : Node<Type, Ord>
+{
+};
 
 template <typename Type, int Ord>
 struct B_Tree
@@ -44,9 +46,11 @@ struct B_Tree
     {
         if (!n)
             return;
-        if (!n->is_leaf){
+        if (!n->is_leaf)
+        {
             for (int i = 0; i <= n->num_keys; ++i)
-                destroy(childAt(n, i));}
+                destroy(childAt(n, i));
+        }
         delete n;
     }
     ~B_Tree() { destroy(root); }
